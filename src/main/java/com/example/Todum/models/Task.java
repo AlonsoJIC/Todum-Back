@@ -24,44 +24,61 @@ public class Task {
   @Column(name = "POSITION")
   private Integer position;
 
-  // Getters and Setters
+  @Column(name = "COMPLETED", nullable = false)
+  private Boolean completed = false;
+
+  // Getters
   public Long getId() {
     return id;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
   }
 
   public Card getCard() {
     return card;
   }
 
-  public void setCard(Card card) {
-    this.card = card;
-  }
-
   public String getTitle() {
     return title;
-  }
-
-  public void setTitle(String title) {
-    this.title = title;
   }
 
   public String getDescription() {
     return description;
   }
 
-  public void setDescription(String description) {
-    this.description = description;
-  }
-
   public Integer getPosition() {
     return position;
   }
 
+  public Boolean getCompleted() {
+    return completed != null ? completed : false;
+  }
+
+  // Helper method para el frontend
+  public Long getCardId() {
+    return card != null ? card.getId() : null;
+  }
+
+  // Setters
+  public void setId(Long id) {
+    this.id = id;
+  }
+
+  public void setCard(Card card) {
+    this.card = card;
+  }
+
+  public void setTitle(String title) {
+    this.title = title;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
   public void setPosition(Integer position) {
     this.position = position;
+  }
+
+  public void setCompleted(Boolean completed) {
+    this.completed = completed != null ? completed : false;
   }
 }
